@@ -1,0 +1,50 @@
+<header class="app-header" style="background: linear-gradient(90deg,#ff7a18,#ffad42);">
+  <div class="container navbar" style="gap:16px;">
+    <a class="brand" routerLink="/" aria-label="Ir al Dashboard">
+      <span class="brand-logo"></span>
+      <span>Eventos UPDS</span>
+    </a>
+
+
+    <div style="display:flex;gap:8px;">
+      <a class="button-ghost nav-link" routerLink="/form-Login">Acceder</a>
+      <a class="button-primary nav-link" routerLink="/form-Usuarios">Registrar</a>
+    </div>
+  </div>
+
+  <div class="container" style="padding:8px 0;">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
+      <a class="btn" style="background:#fff;color:#000;border-radius:10px;padding:6px 12px;" routerLink="/form-Usuarios">Usuario</a>
+      <a class="btn" style="background:#fff;color:#000;border-radius:10px;padding:6px 12px;" routerLink="/form-Aentes">Agentes</a>
+      <a class="btn" style="background:#fff;color:#000;border-radius:10px;padding:6px 12px;" routerLink="/Form-salones">Salones</a>
+      <a class="btn" style="background:#fff;color:#000;border-radius:10px;padding:6px 12px;" routerLink="/form-Conbos">Combos</a>
+      <a class="btn" style="background:#000;color:#fff;border-radius:10px;padding:6px 12px;border:1px solid rgba(255,255,255,.5);" routerLink="/form-Login">Login</a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <h1>Organiza y controla tus eventos con estilo</h1>
+        <p>Sistema para gestionar usuarios, agentes, salones y combos con una interfaz moderna y atractiva.</p>
+        <div class="cta-group">
+          <a class="button-primary nav-link" routerLink="/form-Usuarios">Empezar</a>
+          <a class="button-ghost nav-link" routerLink="/Form-salones">Ver espacios</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-inner">
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <router-outlet />
+</main>
+
+<footer class="app-footer">
+  <div class="container">UPDS 2025</div>
+</footer>

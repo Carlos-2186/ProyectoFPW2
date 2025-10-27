@@ -1,0 +1,120 @@
+<div class="container">
+  @if(error()){
+    <div class="card-panel red lighten-4 red-text text-darken-4 center-align">
+      <i class="material-icons left">error</i>
+      {{error()}}
+    </div>
+  }
+
+s que se vean bonitos todos los formur  <form [formGroup]="datosFormGroup" class="z-depth-2" style="padding: 24px; border-radius: 14px; max-width: 980px; margin: 0 auto;">
+    <h5 class="center-align teal-text text-darken-2">Registro de Combos</h5>
+
+    <div class="grid" style="gap:20px;">
+      <div class="col-6">
+        <div class="input-field">
+          <i class="material-icons prefix">inventory</i>
+          <input id="nombre" type="text" class="input" formControlName="nombre" placeholder="Nombre del combo" />
+          <label for="nombre" class="label">Nombre</label>
+          @if(hasError('nombre')){
+            <span class="helper-text red-text">{{getErrorMessage('nombre')}}</span>
+          }
+        </div>
+
+        <div class="input-field">
+          <i class="material-icons prefix">category</i>
+          <select formControlName="tipo" class="browser-default input">
+            <option value="">Seleccione tipo</option>
+            <option value="Decoración">Decoración</option>
+            <option value="Banquetería">Banquetería</option>
+            <option value="Audiovisual">Audiovisual</option>
+          </select>
+          @if(hasError('tipo')){
+            <span class="helper-text red-text">{{getErrorMessage('tipo')}}</span>
+          }
+        </div>
+
+        <div class="input-field">
+          <i class="material-icons prefix">palette</i>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <input id="color" type="color" formControlName="color" style="width:44px;height:44px;border:none;background:transparent;" />
+            <div class="input" style="flex:1;display:flex;align-items:center;gap:8px;">
+              <span class="label">Color seleccionado:</span>
+              <span>{{datosFormGroup.get('color')?.value || '#ffffff'}}</span>
+              <span style="width:18px;height:18px;border-radius:50%;border:1px solid rgba(148,163,184,.35);" [style.background]="datosFormGroup.get('color')?.value || '#ffffff'"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="input-field">
+          <i class="material-icons prefix">inventory_2</i>
+          <input id="cantidad" class="input" type="number" formControlName="cantidadDisponible" placeholder="Cantidad disponible" />
+          <label for="cantidad" class="label">Cantidad disponible</label>
+          @if(hasError('cantidadDisponible')){
+            <span class="helper-text red-text">{{getErrorMessage('cantidadDisponible')}}</span>
+          }
+        </div>
+      </div>
+
+      <div class="col-6">
+        <div class="input-field">
+          <i class="material-icons prefix">layers</i>
+          <input id="material" class="input" type="text" formControlName="material" placeholder="Material (opcional)" />
+          <label for="material" class="label">Material</label>
+        </div>
+
+        <div class="input-field">
+          <i class="material-icons prefix">check_circle</i>
+          <select formControlName="estado" class="browser-default input">
+            <option value="">Seleccione estado</option>
+            <option value="Disponible">Disponible</option>
+            <option value="En uso">En uso</option>
+            <option value="En mantenimiento">En mantenimiento</option>
+          </select>
+          @if(hasError('estado')){
+            <span class="helper-text red-text">{{getErrorMessage('estado')}}</span>
+          }
+        </div>
+
+        <div class="input-field">
+          <i class="material-icons prefix">attach_money</i>
+          <input id="precio" class="input" type="number" formControlName="precioAlquiler" placeholder="Precio de alquiler (opcional)" />
+          <label for="precio" class="label">Precio alquiler (Bs.)</label>
+        </div>
+
+        <div class="card" style="margin-top:8px;">
+          <div class="card-inner">
+            <div class="label" style="margin-bottom:8px;">Resumen</div>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:30px;height:30px;border-radius:8px;border:1px solid rgba(148,163,184,.2);" [style.background]="datosFormGroup.get('color')?.value || '#ffffff'"></div>
+              <div>
+                <div><b>{{datosFormGroup.get('nombre')?.value || 'Nuevo combo'}}</b></div>
+                <div class="muted">{{datosFormGroup.get('tipo')?.value || 'Tipo'}}</div>
+              </div>
+              <div style="margin-left:auto;" class="muted">Cant: {{datosFormGroup.get('cantidadDisponible')?.value || 0}}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="center-align" style="margin-top: 18px;display:flex;gap:10px;justify-content:center;">
+      <button 
+        class="button-primary" 
+        type="button" 
+        (click)="guardar()" 
+        [disabled]="datosFormGroup.invalid"
+      >
+        <i class="material-icons" style="vertical-align:middle;margin-right:6px;">save</i>
+        Guardar
+      </button>
+      <button class="button-ghost" type="button" (click)="datosFormGroup.reset({nombre:'',tipo:'',cantidadDisponible:0,color:'#ffffff',material:'',estado:'',precioAlquiler:0})">
+        <i class="material-icons" style="vertical-align:middle;margin-right:6px;">refresh</i>
+        Limpiar
+      </button>
+      <button class="button-ghost" type="button" (click)="onSalir()">
+        <i class="material-icons" style="vertical-align:middle;margin-right:6px;">close</i>
+        Cancelar
+      </button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,62 @@
+<div class="container">
+
+  @if(error()){
+    <div class="card-panel red lighten-4 red-text text-darken-4 center-align">
+      <i class="material-icons left">error</i>
+      {{error()}}
+    </div>
+  }
+
+  <form [formGroup]="datosFormGroup" (ngSubmit)="guardar()" class="z-depth-2">
+
+    <h5 class="center-align teal-text text-darken-2">Registro de Usuario</h5>
+
+    <div class="input-field">
+      <i class="material-icons prefix">person</i>
+      <input 
+        id="name" 
+        type="text" 
+        formControlName="name" 
+        name="name"
+        placeholder="Nombre completo"
+        style="color: rgb(255, 255, 255);"
+      />
+      <label for="name">Nombre</label>
+      @if(hasError('name')){
+        <span class="helper-text red-text text-darken-2">
+          {{getErrorMessage('name')}}
+        </span>
+      }
+    </div>
+
+    <div class="input-field">
+      <i class="material-icons prefix">email</i>
+      <input 
+        id="email" 
+        type="email" 
+        formControlName="email" 
+        name="email"
+        placeholder="ejemplo@correo.com"
+        style="color: rgb(247, 247, 247);"
+      />
+      <label for="email">Correo electrónico</label>
+      @if(hasError('email')){
+        <span class="helper-text red-text text-darken-2">
+          {{getErrorMessage('email')}}
+        </span>
+      }
+    </div>
+
+    <div class="center-align" style="margin-top: 25px;">
+      <button 
+        class="btn waves-effect waves-light teal" 
+        type="button" 
+        (click)="guardar()" 
+        [disabled]="datosFormGroup.invalid"
+      >
+        <i class="material-icons left">save</i>
+        Guardar
+      </button>
+    </div>
+  </form>
+</div>

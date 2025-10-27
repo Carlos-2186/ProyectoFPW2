@@ -1,0 +1,65 @@
+<div class="container">
+  @if(error()){
+    <div class="card-panel red lighten-4 red-text text-darken-4 center-align">
+      <i class="material-icons left">error</i>
+      {{error()}}
+    </div>
+  }
+
+  <form [formGroup]="datosFormGroup" class="z-depth-2" style="padding: 20px; border-radius: 12px;">
+    <h5 class="center-align teal-text text-darken-2">Registro de Salón</h5>
+
+    <div class="input-field">
+      <i class="material-icons prefix">store</i>
+      <input id="nombre" type="text" formControlName="nombre" placeholder="Nombre del salón" />
+      <label for="nombre">Nombre</label>
+      @if(hasError('nombre')){<span class="helper-text red-text">{{getErrorMessage('nombre')}}</span>}
+    </div>
+
+    <div class="input-field">
+      <i class="material-icons prefix">location_on</i>
+      <input id="direccion" type="text" formControlName="direccion" placeholder="Dirección" />
+      <label for="direccion">Dirección</label>
+      @if(hasError('direccion')){<span class="helper-text red-text">{{getErrorMessage('direccion')}}</span>}
+    </div>
+
+    <div class="input-field">
+      <i class="material-icons prefix">people</i>
+      <input id="capacidad" type="number" formControlName="capacidad" placeholder="Capacidad de personas" />
+      <label for="capacidad">Capacidad</label>
+      @if(hasError('capacidad')){<span class="helper-text red-text">{{getErrorMessage('capacidad')}}</span>}
+    </div>
+
+    <div class="input-field">
+      <i class="material-icons prefix">phone</i>
+      <input id="telefono" type="text" formControlName="telefono" placeholder="Teléfono de contacto" />
+      <label for="telefono">Teléfono</label>
+      @if(hasError('telefono')){<span class="helper-text red-text">{{getErrorMessage('telefono')}}</span>}
+    </div>
+
+    <div class="input-field">
+      <i class="material-icons prefix">attach_money</i>
+      <input id="precioPorHora" type="number" formControlName="precioPorHora" placeholder="Precio por hora" />
+      <label for="precioPorHora">Precio por hora (Bs)</label>
+      @if(hasError('precioPorHora')){<span class="helper-text red-text">{{getErrorMessage('precioPorHora')}}</span>}
+    </div>
+
+    <p>
+      <label>
+        <input type="checkbox" formControlName="disponible" />
+        <span>Disponible</span>
+      </label>
+    </p>
+
+    <div class="center-align" style="margin-top: 25px;">
+      <button 
+        class="btn waves-effect waves-light teal" 
+        type="button" 
+        (click)="guardar()" 
+        [disabled]="datosFormGroup.invalid">
+        <i class="material-icons left">save</i>
+        Guardar
+      </button>
+    </div>
+  </form>
+</div>

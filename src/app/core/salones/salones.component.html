@@ -1,0 +1,109 @@
+@if(error()){
+  <div class="card-panel red lighten-4 red-text text-darken-4 center-align">
+    <i class="material-icons left">error</i>
+    <strong>Error:</strong> {{error()}}
+  </div>
+}
+
+
+<div class="row" style="margin-top: 15px;">
+  <div class="input-field col s12 m6 l4">
+    <i class="material-icons prefix">search</i>
+    <input 
+      type="text" 
+      id="search" 
+      placeholder="Buscar por nombre, dirección o teléfono..." 
+      (input)="onSearch($event)"
+    />
+    <label for="search">Buscar salón</label>
+  </div>
+</div>
+
+
+<div class="row">
+  <div class="col s12 center-align">
+    <button class="btn waves-effect waves-light green" (click)="onAdd()">
+      <i class="material-icons left">add</i>Agregar Salón
+    </button>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col s12 m10 l8 offset-m1 offset-l2">
+    <ul class="collection z-depth-2">
+      @for(salon of salonesFiltrados(); track salon.id){
+        <li class="collection-item avatar">
+          <i class="material-icons circle teal lighten-1">store</i>
+          <span class="title"><strong>{{salon.nombre}}</strong></span>
+          <p>
+            <small><b>Dirección:</b> {{salon.direccion}}</small><br>
+            <small><b>Teléfono:</b> {{salon.telefono}}</small><br>
+            <small><b>Capacidad:</b> {{salon.capacidad}} personas</small><br>
+            <small><b>Precio/hora:</b> Bs {{salon.precioPorHora}}</small><br>
+            <small><b>Disponible:</b> {{salon.disponible ? 'Sí' : 'No'}}</small>
+          </p>
+
+          <div class="secondary-content">
+            <button class="btn-small blue lighten-1" (click)="onEditar(salon)">
+              <i class="material-icons">edit</i>
+            </button>
+            <button class="btn-small red lighten-1" (click)="onEliminar(salon.id)">
+              <i class="material-icons">delete</i>
+            </button>
+          </div>
+        </li>
+      } @empty {
+        <li class="collection-item center-align grey-text text-darken-1">
+          No hay salones para mostrar.
+        </li>
+      }
+    </ul>
+  </div>
+</div>
+
+
+<div class="row center-align" style="margin-top: 20px;">
+  <button 
+    class="btn-small waves-effect blue" 
+    (click)="prevPage()" 
+    [disabled]="currentPage() === 1">
+    <i class="material-icons left">navigate_before</i>Anterior
+  </button>
+
+  <span style="margin: 0 15px;">Página <b>{{currentPage()}}</b> de <b>{{totalPages()}}</b></span>
+
+  <button 
+    class="btn-small waves-effect blue" 
+    (click)="nextPage()" 
+    [disabled]="currentPage() === totalPages()">
+    Siguiente<i class="material-icons right">navigate_next</i>
+  </button>
+</div>
+
+
+@if(modal()){
+  <div class="modal-overlay">
+    <div class="modal-container z-depth-3">
+      <div class="modal-header">
+        <h3>{{ formVisible() ? (itemSelect() ? 'Editar Salón' : 'Nuevo Salón') : 'Confirmar Eliminación' }}</h3>
+        <button class="modal-close" (click)="onClose()">
+          <i class="material-icons">close</i>
+        </button>
+      </div>
+      <div class="modal-body">
+        @if(formVisible()){
+          <app-form-salones [data]="itemSelect()" (salir)="onClose()"></app-form-salones>
+        }
+        @if(dialogVisible()){
+          <div class="center-align">
+            <p>¿Está seguro de eliminar este salón?</p>
+            <div style="margin-top: 1rem;">
+              <button class="btn red" (click)="confirmacion(true)">Sí, eliminar</button>
+              <button class="btn grey" (click)="confirmacion(false)">Cancelar</button>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+}

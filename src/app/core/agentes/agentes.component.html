@@ -1,0 +1,72 @@
+<div *ngIf="error()" class="card-panel red lighten-4 red-text text-darken-4 center-align">
+  <strong>Error:</strong> {{ error() }}
+</div>
+<div class="row" style="margin-top: 15px;">
+  <div class="input-field col s12 m6 l4">
+    <i class="material-icons prefix">search</i>
+    <input type="text" placeholder="Buscar agente..." (input)="onSearch($event)" />
+    <label>Buscar agente</label>
+  </div>
+</div>
+
+
+<div class="row">
+  <div class="col s12 center-align">
+    <button class="btn waves-effect waves-light green" (click)="onAdd()">
+      <i class="material-icons left">add</i>Agregar Agente
+    </button>
+  </div>
+</div>
+
+
+<div class="row">
+  <div class="col s12 m10 l8 offset-m1 offset-l2">
+    <ul class="collection z-depth-2">
+      <li *ngFor="let agente of agentesFiltrados()" class="collection-item avatar">
+        <i class="material-icons circle teal lighten-1">Usuaro</i>
+        <span class="title"><strong>{{agente.nombre}}</strong></span>
+        <p>
+          <small><b>Tel:</b> {{agente.telefono}}</small><br>
+          <small><b>Email:</b> {{agente.email}}</small>
+        </p>
+        <div class="secondary-content">
+            <button class="btn-small yellow darken-2 waves-effect" (click)="onEdit(agente)">
+              <i class="material-icons">edit</i>
+            </button>
+            <button class="btn-small red darken-2 waves-effect" (click)="onDelete(agente.id)">
+              <i class="material-icons">delete</i>
+            </button>
+        </div>
+      </li>
+      <li *ngIf="agentesFiltrados().length === 0" class="collection-item center-align grey-text">
+        No hay agentes registrados.
+      </li>
+    </ul>
+  </div>
+</div>
+
+
+<div class="row center-align" style="margin-top: 20px;">
+  <button class="btn-small waves-effect blue" (click)="prevPage()" [disabled]="currentPage() === 1">
+    <i class="material-icons left">navigate_before</i>Anterior
+  </button>
+
+  <span style="margin: 0 15px;">Página <b>{{currentPage()}}</b> de <b>{{totalPages()}}</b></span>
+
+  <button class="btn-small waves-effect blue" (click)="nextPage()" [disabled]="currentPage() === totalPages()">
+    Siguiente<i class="material-icons right">navigate_next</i>
+  </button>
+</div>
+
+
+<div *ngIf="modal()" class="modal-overlay">
+  <div class="modal-container">
+    <div class="modal-header">
+      <h3>{{ agenteEditando() ? 'Editar Agente' : 'Nuevo Agente' }}</h3>
+      <button class="modal-close" (click)="onClose()"><i class="material-icons">close</i></button>
+    </div>
+    <div class="modal-body">
+      <app-form-agentes [data]="agenteEditando()" (salir)="onClose()"></app-form-agentes>
+    </div>
+  </div>
+</div>

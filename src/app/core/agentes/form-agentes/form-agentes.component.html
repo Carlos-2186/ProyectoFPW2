@@ -1,0 +1,28 @@
+<div *ngIf="error" class="card-panel red lighten-4 red-text text-darken-4 center-align">
+  {{ error }}
+</div>
+
+<form [formGroup]="datosFormGroup" class="z-depth-2" style="padding: 20px; border-radius: 12px;">
+  <h5 class="center-align teal-text">Registrar Agente</h5>
+
+  <div class="input-field">
+    <input type="text" formControlName="nombre" placeholder="Nombre completo" />
+    <label>Nombre</label>
+  </div>
+
+  <div class="input-field">
+    <input type="text" formControlName="telefono" placeholder="Teléfono" />
+    <label>Teléfono</label>
+  </div>
+
+  <div class="input-field">
+    <input type="email" formControlName="email" placeholder="Correo" />
+    <label>Email</label>
+  </div>
+
+  <div class="center-align" style="margin-top: 20px;">
+    <button class="btn teal" type="button" (click)="guardar()">
+      Guardar
+    </button>
+  </div>
+</form>
